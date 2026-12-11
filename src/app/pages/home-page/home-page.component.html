@@ -1,0 +1,323 @@
+<!-- ============================ HERO ============================ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="mk-container hero__grid">
+    <div class="hero__copy">
+      <p class="mk-label">Clinical psychology · Viman Nagar, Pune &amp; online</p>
+      <h1 id="hero-title" class="hero__title">Every emotion carries a story <em>worth hearing.</em></h1>
+      <p class="hero__lede">
+        MindKatha is the practice of {{ practice.clinician.name }}, an RCI-registered clinical psychologist.
+        Therapy and assessments for adults and couples, in a quiet room in Viman Nagar or online from wherever you are.
+      </p>
+
+      <div class="hero__actions">
+        <a routerLink="/book" [queryParams]="{ service: discoveryId }" class="mk-btn mk-btn--primary">
+          Book a free discovery call
+          <app-icon name="arrow-right" class="mk-btn__arrow" [size]="18" />
+        </a>
+        <button type="button" class="mk-textlink" (click)="scrollTo('how-it-works')">
+          How therapy works
+          <app-icon name="arrow-down" class="is-down" [size]="18" />
+        </button>
+      </div>
+
+      <ul class="hero__facts">
+        <li><app-icon name="award" [size]="18" /> RCI Reg. #{{ practice.clinician.rciNumber }}</li>
+        <li><app-icon name="message" [size]="18" /> {{ practice.clinician.languages.join(' · ') }}</li>
+        <li><app-icon name="map-pin" [size]="18" /> In person &amp; online</li>
+      </ul>
+    </div>
+
+    <div class="hero__media">
+      <figure class="hero__figure">
+        <div class="mk-photo mk-photo--arch hero__arch">
+          <img
+            src="assets/photos/counselling-room-640.webp"
+            srcset="assets/photos/counselling-room-640.webp 640w, assets/photos/counselling-room-1100.webp 1100w"
+            sizes="(max-width: 960px) 86vw, 440px"
+            width="640"
+            height="720"
+            alt="The counselling room at MindKatha: a grey sofa and a terracotta armchair beside a small round table and a tall plant."
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="mk-photo hero__inset">
+          <img
+            src="assets/photos/reception-640.webp"
+            width="640"
+            height="771"
+            alt="The reception at MindKatha, with the MindKatha name on the wall above a cream bench."
+            decoding="async"
+          />
+        </div>
+        <figcaption class="hero__caption">
+          <app-icon name="map-pin" [size]="16" />
+          The counselling room, Viman Nagar
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <app-thread shape="hero" [draw]="true" class="hero__thread" />
+</section>
+
+<!-- ====================== WHERE TO BEGIN ====================== -->
+<section id="start" class="mk-section concerns" aria-labelledby="concerns-title">
+  <div class="mk-container">
+    <div appReveal>
+      <p class="mk-label">Where to begin</p>
+      <h2 id="concerns-title" class="mk-h2">What brings you here <em>today?</em></h2>
+      <p class="mk-lede concerns__lede">Pick whatever is closest. You do not need the right words yet.</p>
+    </div>
+
+    <app-concern-picker class="concerns__picker" appReveal [revealDelay]="80" />
+  </div>
+</section>
+
+<!-- ======================= HOW IT WORKS ======================= -->
+<section id="how-it-works" class="mk-section mk-section--sand steps" aria-labelledby="steps-title">
+  <div class="mk-container">
+    <div class="steps__head" appReveal>
+      <div>
+        <p class="mk-label">How therapy unfolds</p>
+        <h2 id="steps-title" class="mk-h2">A transparent, <em>unhurried</em> process.</h2>
+      </div>
+      <p class="mk-lede">
+        Knowing what to expect removes the hesitation of starting therapy. Every stage is collaborative, confidential,
+        and paced around your readiness.
+      </p>
+    </div>
+
+    <app-thread shape="steps" [draw]="true" fit="xMidYMid meet" class="steps__thread" />
+
+    <ol class="steps__grid">
+      @for (step of steps; track step.number; let i = $index) {
+        <li class="step" appReveal [revealDelay]="i * 110">
+          <app-thread shape="steps" [window]="step.thread" fit="xMinYMid meet" class="step__thread" />
+          <p class="step__meta"><span class="step__number">{{ step.number }}</span> {{ step.meta }}</p>
+          <h3 class="step__title">{{ step.title }}</h3>
+          <p class="step__text">{{ step.description }}</p>
+          @if (step.action; as action) {
+            <a routerLink="/book" [queryParams]="{ service: action.serviceId }" class="mk-textlink">
+              {{ action.label }}
+              <app-icon name="arrow-right" [size]="18" />
+            </a>
+          }
+        </li>
+      }
+    </ol>
+
+    <ul class="steps__assurances" appReveal>
+      <li>
+        <app-icon name="calendar" [size]="20" />
+        <span><strong>Zero lock-in packages.</strong> Book single sessions or adjust weekly/bi-weekly cadence anytime.</span>
+      </li>
+      <li>
+        <app-icon name="refresh" [size]="20" />
+        <span><strong>Hybrid continuity.</strong> Alternate freely between our Viman Nagar clinic and encrypted video care.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== WAYS TO WORK TOGETHER ==================== -->
+<section id="formats" class="mk-section formats" aria-labelledby="formats-title">
+  <div class="mk-container">
+    <div class="formats__head" appReveal>
+      <div>
+        <p class="mk-label">Session formats</p>
+        <h2 id="formats-title" class="mk-h2">Clear structure for <em>every stage of care.</em></h2>
+      </div>
+      <a routerLink="/services" class="mk-textlink">
+        View all services
+        <app-icon name="arrow-right" [size]="18" />
+      </a>
+    </div>
+
+    <div class="formats__grid">
+      @for (format of formats; track format.title; let i = $index) {
+        <article class="format" [class.format--lead]="format.highlight" appReveal [revealDelay]="i * 110">
+          <div class="format__top">
+            <span class="format__icon"><app-icon [name]="format.icon" [size]="22" /></span>
+            @if (format.highlight) {
+              <span class="mk-chip mk-chip--clay">{{ format.highlight }}</span>
+            }
+          </div>
+          <h3 class="format__title">{{ format.title }}</h3>
+          <p class="format__kicker">{{ format.kicker }}</p>
+          <p class="format__text">{{ format.description }}</p>
+          <ul class="mk-ticks format__points">
+            @for (point of format.points; track point) {
+              <li><app-icon name="check" [size]="18" /> <span>{{ point }}</span></li>
+            }
+          </ul>
+          <a routerLink="/book" [queryParams]="{ service: format.serviceId }" class="mk-btn mk-btn--secondary mk-btn--block format__cta">
+            {{ format.cta }}
+            <app-icon name="arrow-right" class="mk-btn__arrow" [size]="18" />
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ========================= THE CLINIC ========================= -->
+<section id="clinic" class="mk-section mk-section--sand clinic" aria-labelledby="clinic-title">
+  <div class="mk-container clinic__grid">
+    <div class="clinic__copy" appReveal>
+      <p class="mk-label">The clinic</p>
+      <h2 id="clinic-title" class="mk-h2">Come in person, or <em>meet online.</em></h2>
+      <p class="mk-lede">
+        Visit our quiet consultation suite at Disha Eternia in Viman Nagar, Pune, or connect from anywhere in India and
+        abroad through encrypted video telehealth.
+      </p>
+
+      <dl class="clinic__ways">
+        <div>
+          <dt><app-icon name="map-pin" [size]="20" /> In person</dt>
+          <dd>
+            {{ practice.address.line1 }}, {{ practice.address.line2 }}, {{ practice.address.city }} {{ practice.address.postcode }}.
+            By appointment.
+          </dd>
+        </div>
+        <div>
+          <dt><app-icon name="video" [size]="20" /> Online</dt>
+          <dd>Encrypted video care across IST and global time zones.</dd>
+        </div>
+      </dl>
+
+      <ul class="clinic__notes">
+        <li><app-icon name="lock" [size]="16" /> Never shared with advertisers or data brokers</li>
+        <li><app-icon name="file-text" [size]="16" /> Itemised receipts for insurance claims</li>
+      </ul>
+
+      <div class="clinic__actions">
+        <a routerLink="/book" [queryParams]="{ mode: 'clinic' }" class="mk-btn mk-btn--primary">
+          Book an in-person session
+          <app-icon name="arrow-right" class="mk-btn__arrow" [size]="18" />
+        </a>
+        <a [href]="practice.directionsUrl" target="_blank" rel="noopener" class="mk-textlink">
+          Get directions
+          <app-icon name="arrow-up-right" [size]="18" />
+        </a>
+      </div>
+    </div>
+
+    <div class="clinic__photos">
+      <figure class="clinic__photo clinic__photo--wide" appReveal>
+        <div class="mk-photo">
+          <img
+            src="assets/photos/reception-wide-960.webp"
+            srcset="assets/photos/reception-wide-960.webp 960w, assets/photos/reception-wide-1600.webp 1600w"
+            sizes="(max-width: 960px) 92vw, 620px"
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+            alt="The reception at MindKatha: a cream bench and a tall plant under the MindKatha sign, beside a frosted glass partition."
+          />
+        </div>
+        <figcaption class="mk-caption">Reception</figcaption>
+      </figure>
+      <figure class="clinic__photo" appReveal [revealDelay]="100">
+        <div class="mk-photo">
+          <img
+            src="assets/photos/consultation-room-640.webp"
+            width="640"
+            height="720"
+            loading="lazy"
+            decoding="async"
+            alt="The consultation room: an armchair and a low round table, with a desk beside a curtained window."
+          />
+        </div>
+        <figcaption class="mk-caption">Consultation room</figcaption>
+      </figure>
+      <figure class="clinic__photo clinic__photo--drop" appReveal [revealDelay]="180">
+        <div class="mk-photo">
+          <img
+            src="assets/photos/entrance-640.webp"
+            width="640"
+            height="737"
+            loading="lazy"
+            decoding="async"
+            alt="The glass entrance to MindKatha on the ground floor of Disha Eternia, lit from inside."
+          />
+        </div>
+        <figcaption class="mk-caption">The entrance, ground floor of Disha Eternia</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== LEONA, IN HER WORDS ======================== -->
+<section class="mk-section voice" aria-label="About Leona Lahkar">
+  <div class="mk-container mk-container--narrow" appReveal>
+    <app-thread shape="knot" fit="xMinYMid meet" class="voice__thread" />
+    <blockquote class="voice__quote">
+      Therapy is not about fixing a broken version of you. It is a calm, structured clinical space to understand your
+      patterns and <em>write your next chapter with clarity.</em>
+    </blockquote>
+    <p class="voice__by">
+      <strong>{{ practice.clinician.name }}</strong>
+      <span>{{ practice.clinician.role }} · {{ practice.clinician.qualification }} · RCI Reg. #{{ practice.clinician.rciNumber }}</span>
+    </p>
+    <a routerLink="/about" class="mk-textlink">
+      About Leona and how she works
+      <app-icon name="arrow-right" [size]="18" />
+    </a>
+  </div>
+</section>
+
+<!-- ============================= FAQ ============================= -->
+<section id="faqs" class="mk-section mk-section--rule faqs" aria-labelledby="faqs-title">
+  <div class="mk-container faqs__grid">
+    <div class="faqs__head" appReveal>
+      <p class="mk-label">Questions</p>
+      <h2 id="faqs-title" class="mk-h2">Before you <em>book.</em></h2>
+      <p>
+        Clear answers on how first intake sessions, Adult ADHD evaluations, confidentiality, and hybrid clinic/online
+        care work at MindKatha.
+      </p>
+      <a routerLink="/contact" fragment="faqs" class="mk-textlink">
+        Insurance, billing and logistics
+        <app-icon name="arrow-right" [size]="18" />
+      </a>
+    </div>
+
+    <div class="mk-faq" appReveal [revealDelay]="80">
+      @for (faq of faqs; track faq.question; let i = $index) {
+        <details [attr.open]="i === 0 ? '' : null">
+          <summary>
+            <span>{{ faq.question }}</span>
+            <span class="mk-faq__icon"><app-icon name="plus" [size]="16" /></span>
+          </summary>
+          <p class="mk-faq__answer">{{ faq.answer }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CLOSING ============================ -->
+<section class="mk-section mk-section--rule closing" aria-labelledby="closing-title">
+  <div class="mk-container mk-container--narrow closing__inner" appReveal>
+    <p class="closing__status">
+      <span class="closing__dot" aria-hidden="true"></span>
+      Accepting new <span class="closing__nowrap">in-person</span> &amp; telehealth clients
+    </p>
+    <h2 id="closing-title" class="closing__title">Ready to begin your <em>next chapter?</em></h2>
+    <p class="closing__text">
+      Start with a complimentary discovery audio call to ask questions and feel comfortable, or schedule your first
+      clinical intake in Viman Nagar or online.
+    </p>
+    <div class="closing__actions">
+      <a routerLink="/book" [queryParams]="{ service: discoveryId }" class="mk-btn mk-btn--primary">
+        Book a free discovery call
+        <app-icon name="arrow-right" class="mk-btn__arrow" [size]="18" />
+      </a>
+      <a routerLink="/book" [queryParams]="{ service: 'individual-therapy' }" class="mk-btn mk-btn--secondary">
+        Book a first session
+      </a>
+    </div>
+  </div>
+</section>

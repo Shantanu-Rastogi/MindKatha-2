@@ -1,0 +1,206 @@
+<section class="mk-container mk-page-head">
+  <p class="mk-label">Visit &amp; contact</p>
+  <h1 class="mk-page-head__title">Find the clinic, <em>or simply write.</em></h1>
+  <p class="mk-page-head__lede">
+    Whether you are ready to request a first session or have a few questions about the practice, this is the place to
+    start.
+  </p>
+</section>
+
+<!-- Two ways to begin -->
+<section class="mk-container starts" aria-label="Ways to begin">
+  <article class="start start--lead" appReveal>
+    <p class="start__kicker">Free · by phone</p>
+    <h2 class="start__title">A discovery call</h2>
+    <p>Complimentary alignment check to discuss your therapeutic goals and confirm clinical fit.</p>
+    <a routerLink="/book" [queryParams]="{ service: discoveryId }" class="mk-btn mk-btn--primary">
+      Book the free call
+      <app-icon name="arrow-right" class="mk-btn__arrow" [size]="18" />
+    </a>
+  </article>
+
+  <article class="start" appReveal [revealDelay]="100">
+    <p class="start__kicker">50 minutes · in person or online</p>
+    <h2 class="start__title">A first session</h2>
+    <p>
+      Comprehensive assessment covering emotional regulation, occupational burnout, adult ADHD, or relational care.
+      Choose a time that suits you; we confirm each request before it is booked.
+    </p>
+    <a routerLink="/book" [queryParams]="{ service: 'individual-therapy' }" class="mk-btn mk-btn--secondary">
+      Request a session
+      <app-icon name="arrow-right" class="mk-btn__arrow" [size]="18" />
+    </a>
+  </article>
+</section>
+
+<!-- The clinic: details + how to find it -->
+<section class="mk-section" aria-labelledby="clinic-title">
+  <div class="mk-container visit">
+    <div class="visit__details" appReveal>
+      <p class="mk-label">The clinic</p>
+      <h2 id="clinic-title" class="mk-h2">Viman Nagar, <em>Pune.</em></h2>
+
+      <ul class="visit__list">
+        <li>
+          <app-icon name="map-pin" [size]="20" />
+          <div>
+            <strong>Address</strong>
+            <address>
+              {{ practice.address.line1 }}<br />
+              {{ practice.address.line2 }}<br />
+              {{ practice.address.city }} {{ practice.address.postcode }}
+            </address>
+            <p class="visit__maps">
+              <a [href]="practice.directionsUrl" target="_blank" rel="noopener" class="mk-link">Get directions</a>
+              <a [href]="practice.mapsUrl" target="_blank" rel="noopener" class="mk-link">Open in Google Maps</a>
+            </p>
+          </div>
+        </li>
+        <li>
+          <app-icon name="clock" [size]="20" />
+          <div>
+            <strong>Session times</strong>
+            <p>{{ practice.hours }}, by appointment.</p>
+          </div>
+        </li>
+        <li>
+          <app-icon name="mail" [size]="20" />
+          <div>
+            <strong>Email</strong>
+            <p><a [href]="'mailto:' + practice.email" class="mk-link">{{ practice.email }}</a></p>
+          </div>
+        </li>
+        @if (whatsappUrl) {
+          <li>
+            <app-icon name="message" [size]="20" />
+            <div>
+              <strong>WhatsApp</strong>
+              <p><a [href]="whatsappUrl" target="_blank" rel="noopener" class="mk-link">Message the practice</a></p>
+            </div>
+          </li>
+        }
+        <li>
+          <app-icon name="video" [size]="20" />
+          <div>
+            <strong>Online sessions</strong>
+            <p>
+              Encrypted video sessions for clients across Bangalore, Mumbai, Delhi NCR, Hyderabad, and international
+              time zones.
+            </p>
+          </div>
+        </li>
+      </ul>
+
+      <p class="mk-notice visit__notice">
+        <app-icon name="info" [size]="18" />
+        <span>
+          Direct self-pay model. Itemized clinical reimbursement receipts provided for private insurance claims. 24–48
+          hr cancellation notice requested.
+        </span>
+      </p>
+    </div>
+
+    <div class="visit__photos" aria-label="Photographs of the clinic">
+      <figure class="visit__photo visit__photo--tall" appReveal>
+        <div class="mk-photo">
+          <img
+            src="assets/photos/entrance-approach-640.webp"
+            srcset="assets/photos/entrance-approach-640.webp 640w, assets/photos/entrance-approach-1100.webp 1100w"
+            sizes="(max-width: 960px) 92vw, 620px"
+            width="640"
+            height="771"
+            loading="lazy"
+            decoding="async"
+            alt="The paved approach to the MindKatha entrance, with a low black gate in front of the lit glass door."
+          />
+        </div>
+        <figcaption class="mk-caption">The approach: through the low black gate to the glass door</figcaption>
+      </figure>
+      <figure class="visit__photo" appReveal [revealDelay]="100">
+        <div class="mk-photo">
+          <img
+            src="assets/photos/entrance-640.webp"
+            width="640"
+            height="737"
+            loading="lazy"
+            decoding="async"
+            alt="The glass entrance to MindKatha on the ground floor of Disha Eternia, lit from inside."
+          />
+        </div>
+        <figcaption class="mk-caption">The entrance, on the ground floor</figcaption>
+      </figure>
+      <figure class="visit__photo" appReveal [revealDelay]="160">
+        <div class="mk-photo">
+          <img
+            src="assets/photos/reception-640.webp"
+            width="640"
+            height="771"
+            loading="lazy"
+            decoding="async"
+            alt="The reception at MindKatha, with the MindKatha name on the wall above a cream bench."
+          />
+        </div>
+        <figcaption class="mk-caption">Reception, just inside</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Practical questions -->
+<section id="faqs" class="mk-section mk-section--sand" aria-labelledby="faqs-title">
+  <div class="mk-container faqs-grid">
+    <div class="faqs-grid__head" appReveal>
+      <p class="mk-label">Insurance, billing &amp; logistics</p>
+      <h2 id="faqs-title" class="mk-h2">The practical <em>questions.</em></h2>
+      <p>
+        Something not covered here? Write to
+        <a [href]="'mailto:' + practice.email" class="mk-link">{{ practice.email }}</a>.
+      </p>
+    </div>
+
+    <div class="mk-faq" appReveal [revealDelay]="80">
+      @for (faq of faqs; track faq.question; let i = $index) {
+        <details [attr.open]="i === 0 ? '' : null">
+          <summary>
+            <span>{{ faq.question }}</span>
+            <span class="mk-faq__icon"><app-icon name="plus" [size]="16" /></span>
+          </summary>
+          <p class="mk-faq__answer">{{ faq.answer }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Crisis support -->
+<section class="mk-section mk-section--tight" aria-labelledby="crisis-title">
+  <div class="mk-container">
+    <div class="crisis" appReveal>
+      <div>
+        <p class="mk-label">If you need help right now</p>
+        <h2 id="crisis-title" class="crisis__title">MindKatha cannot respond to emergencies.</h2>
+        <p>
+          MindKatha is an elective outpatient psychotherapy practice. If you or someone you care about is experiencing
+          acute emotional crisis, compassionate support is accessible around the clock:
+        </p>
+      </div>
+      <ul class="crisis__lines">
+        @for (line of helplines; track line.tel) {
+          <li>
+            <span>
+              <strong>{{ line.name }}</strong>
+              <small>{{ line.detail }}</small>
+            </span>
+            <a [href]="'tel:' + line.tel">{{ line.display }}</a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="mk-section mk-section--tight contact-author">
+  <div class="mk-container">
+    <app-author-bio />
+  </div>
+</section>

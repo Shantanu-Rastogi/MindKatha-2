@@ -1,0 +1,68 @@
+<footer class="site-footer">
+  <div class="mk-container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a routerLink="/" class="site-footer__logo" aria-label="MindKatha, home">
+          <img src="assets/brain-icon.webp" alt="" width="37" height="31" loading="lazy" decoding="async" />
+          <img src="assets/logo.webp" alt="MindKatha" width="120" height="28" loading="lazy" decoding="async" />
+        </a>
+        <p class="site-footer__tagline">Therapy that understands <em>your script.</em></p>
+        <app-thread shape="knot" class="site-footer__thread" fit="xMinYMid meet" />
+
+        <ul class="site-footer__facts">
+          <li>
+            <app-icon name="map-pin" [size]="18" />
+            <a [href]="practice.mapsUrl" target="_blank" rel="noopener">{{ practice.address.oneLine }}</a>
+          </li>
+          <li>
+            <app-icon name="clock" [size]="18" />
+            <span>Sessions {{ practice.hours }}, by appointment</span>
+          </li>
+          <li>
+            <app-icon name="mail" [size]="18" />
+            <a [href]="'mailto:' + practice.email">{{ practice.email }}</a>
+          </li>
+          <li>
+            <app-icon name="instagram" [size]="18" />
+            <a [href]="practice.instagram" target="_blank" rel="noopener">&#64;mindkatha on Instagram</a>
+          </li>
+        </ul>
+      </div>
+
+      <nav class="site-footer__col" aria-label="Site">
+        <h2 class="site-footer__heading">Practice</h2>
+        <a routerLink="/services">Services</a>
+        <a routerLink="/about">About Leona</a>
+        <a routerLink="/contact">Visit &amp; contact</a>
+        <a routerLink="/book">Book a session</a>
+      </nav>
+
+      <nav class="site-footer__col" aria-label="Legal">
+        <h2 class="site-footer__heading">Ethics &amp; legal</h2>
+        <a routerLink="/privacy">Privacy policy</a>
+        <a routerLink="/consent">Informed consent</a>
+        <a routerLink="/terms">Terms &amp; cancellation</a>
+      </nav>
+
+      <div class="site-footer__col site-footer__crisis">
+        <h2 class="site-footer__heading">If you need help right now</h2>
+        <p>MindKatha is an outpatient practice and cannot respond to emergencies. These lines can:</p>
+        <ul>
+          @for (line of helplines; track line.tel) {
+            <li>
+              <span>{{ line.name }}</span>
+              <a [href]="'tel:' + line.tel">{{ line.display }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__base">
+      <p>
+        © {{ year }} {{ practice.legalName }}. Clinically led by {{ practice.clinician.name }},
+        RCI Reg. #{{ practice.clinician.rciNumber }}.
+      </p>
+    </div>
+  </div>
+</footer>

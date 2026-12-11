@@ -1,0 +1,637 @@
+<div class="mk-container booking">
+  <header class="booking__head">
+    <p class="mk-label">Book</p>
+    <h1 class="booking__title">Request a <em>session.</em></h1>
+    @if (outcome() === 'editing' || outcome() === 'sending') {
+      <p class="booking__lede">
+        Three short steps. No payment is taken here, and nothing is final until we confirm the time with you.
+      </p>
+    }
+  </header>
+
+  @if (outcome() === 'sent') {
+    <!-- ============================ REQUEST SENT ============================ -->
+    <section class="result" aria-labelledby="result-title">
+      <span class="result__badge"><app-icon name="check" [size]="28" [stroke]="2" /></span>
+      <h2 id="result-title" class="result__title" tabindex="-1" data-step-heading>Your request is with us.</h2>
+      <p class="result__text">
+        Thank you, <strong>{{ clientName() }}</strong>. Your request for <strong>{{ whenText() }}</strong> has been
+        sent. It is not booked yet: once we confirm the time, we will message you on WhatsApp
+        (<strong>+91 {{ phoneDigits() }}</strong>){{ email().trim() ? ', and your calendar invite will arrive by email' : '' }}.
+      </p>
+
+      <ol class="result__timeline">
+        <li class="is-done">
+          <span class="result__dot"><app-icon name="check" [size]="14" [stroke]="2.4" /></span>
+          <strong>Request sent</strong>
+          <span>It has reached our team</span>
+        </li>
+        <li class="is-next">
+          <span class="result__dot">2</span>
+          <strong>We review it</strong>
+          <span>Our team confirms the fit and the time</span>
+        </li>
+        <li>
+          <span class="result__dot">3</span>
+          <strong>Your session is booked</strong>
+          <span>You hear back on WhatsApp</span>
+        </li>
+      </ol>
+
+      <dl class="result__summary">
+        <div>
+          <dt>Service</dt>
+          <dd>{{ service()?.short }}</dd>
+        </div>
+        <div>
+          <dt>Requested time</dt>
+          <dd>{{ whenText() }}</dd>
+        </div>
+        <div>
+          <dt>Format</dt>
+          <dd>{{ modeText() }}</dd>
+        </div>
+      </dl>
+
+      <div class="result__actions">
+        <a routerLink="/" class="mk-btn mk-btn--primary">Back to the home page</a>
+        <a [href]="mailtoUrl()" class="mk-textlink">
+          Not heard back? Email the practice
+          <app-icon name="arrow-up-right" [size]="18" />
+        </a>
+      </div>
+    </section>
+  } @else if (outcome() === 'failed') {
+    <!-- ====================== REQUEST NOT CONFIRMED ====================== -->
+    <section class="result result--problem" aria-labelledby="problem-title" role="alert">
+      <span class="result__badge result__badge--problem"><app-icon name="alert" [size]="28" /></span>
+
+      @switch (failure()) {
+        @case ('offline') {
+          <h2 id="problem-title" class="result__title" tabindex="-1" data-step-heading>You appear to be offline.</h2>
+          <p class="result__text">
+            Nothing was sent. Your details are still here: reconnect and try again, or send the same request by email.
+          </p>
+        }
+        @case ('rejected') {
+          <h2 id="problem-title" class="result__title" tabindex="-1" data-step-heading>Your request did not go through.</h2>
+          <p class="result__text">
+            The scheduling system reported a problem, so we have not received this request. Your details are still
+            here: try again, or send the same request by email.
+          </p>
+        }
+        @default {
+          <h2 id="problem-title" class="result__title" tabindex="-1" data-step-heading>
+            We could not confirm your request arrived.
+          </h2>
+          <p class="result__text">
+            The connection dropped before the scheduling system answered, so we cannot tell whether it reached us.
+            To be safe, try again, or send the same request by email. A duplicate is no trouble.
+          </p>
+        }
+      }
+
+      <dl class="result__summary">
+        <div>
+          <dt>Service</dt>
+          <dd>{{ service()?.short }}</dd>
+        </div>
+        <div>
+          <dt>Requested time</dt>
+          <dd>{{ whenText() }}</dd>
+        </div>
+        <div>
+          <dt>Format</dt>
+          <dd>{{ modeText() }}</dd>
+        </div>
+      </dl>
+
+      <div class="result__actions">
+        <button type="button" class="mk-btn mk-btn--primary" (click)="submit()">
+          <app-icon name="refresh" [size]="18" />
+          Try again
+        </button>
+        <a [href]="mailtoUrl()" class="mk-btn mk-btn--secondary">
+          <app-icon name="mail" [size]="18" />
+          Send by email instead
+        </a>
+        <button type="button" class="mk-textlink" (click)="editDetails()">Edit my details</button>
+      </div>
+    </section>
+  } @else {
+    <!-- ============================== THE FORM ============================== -->
+    <div class="booking__layout">
+      <div class="booking__main">
+        <ol class="progress" aria-label="Steps">
+          @for (item of stepNames; track item.step) {
+            <li
+              class="progress__item"
+              [class.is-current]="step() === item.step"
+              [class.is-done]="step() > item.step"
+              [attr.aria-current]="step() === item.step ? 'step' : null"
+            >
+              @if (step() > item.step) {
+                <button type="button" class="progress__button" (click)="goTo(item.step)">
+                  <span class="progress__num"><app-icon name="check" [size]="14" [stroke]="2.4" /></span>
+                  <span>{{ item.label }}</span>
+                  <span class="sr-only">(completed, go back to change)</span>
+                </button>
+              } @else {
+                <span class="progress__button">
+                  <span class="progress__num">{{ item.step }}</span>
+                  <span>{{ item.label }}</span>
+                </span>
+              }
+            </li>
+          }
+        </ol>
+
+        @switch (step()) {
+          @case (1) {
+            <!-- 1 · WHAT -->
+            <section aria-labelledby="step-heading">
+              <h2 id="step-heading" class="step-title" tabindex="-1" data-step-heading>What would you like to book?</h2>
+              <p class="step-hint">Not sure? The free discovery call is the gentlest way to begin.</p>
+
+              <fieldset class="options">
+                <legend class="sr-only">Choose a service</legend>
+
+                @for (item of featuredServices; track item.id) {
+                  <label class="option" [class.is-selected]="serviceId() === item.id">
+                    <input
+                      type="radio"
+                      name="service"
+                      class="option__input"
+                      [value]="item.id"
+                      [checked]="serviceId() === item.id"
+                      (change)="chooseService(item.id)"
+                    />
+                    <span class="option__icon"><app-icon [name]="item.icon" [size]="22" /></span>
+                    <span class="option__body">
+                      <span class="option__name">
+                        {{ item.short }}
+                        @if (item.byPhone) {
+                          <span class="mk-chip mk-chip--clay">Good first step</span>
+                        }
+                      </span>
+                      <span class="option__blurb">{{ item.blurb }}</span>
+                      <span class="option__meta">{{ item.duration }}</span>
+                    </span>
+                    <span class="option__check" aria-hidden="true"><app-icon name="check" [size]="16" [stroke]="2.4" /></span>
+                  </label>
+                }
+
+                <details class="options__more" [open]="showMore()" (toggle)="showMore.set($any($event.target).open)">
+                  <summary>
+                    <span>Looking for something more specific?</span>
+                    <app-icon name="chevron-down" [size]="18" />
+                  </summary>
+                  <div class="options__more-list">
+                    @for (item of moreServices; track item.id) {
+                      <label class="option option--compact" [class.is-selected]="serviceId() === item.id">
+                        <input
+                          type="radio"
+                          name="service"
+                          class="option__input"
+                          [value]="item.id"
+                          [checked]="serviceId() === item.id"
+                          (change)="chooseService(item.id)"
+                        />
+                        <span class="option__icon"><app-icon [name]="item.icon" [size]="20" /></span>
+                        <span class="option__body">
+                          <span class="option__name">{{ item.short }}</span>
+                          <span class="option__blurb">{{ item.blurb }}</span>
+                        </span>
+                        <span class="option__check" aria-hidden="true"><app-icon name="check" [size]="16" [stroke]="2.4" /></span>
+                      </label>
+                    }
+                  </div>
+                </details>
+
+                <label class="option option--compact" [class.is-selected]="serviceId() === otherId">
+                  <input
+                    type="radio"
+                    name="service"
+                    class="option__input"
+                    [value]="otherId"
+                    [checked]="serviceId() === otherId"
+                    (change)="chooseService(otherId)"
+                  />
+                  <span class="option__icon"><app-icon [name]="otherService.icon" [size]="20" /></span>
+                  <span class="option__body">
+                    <span class="option__name">{{ otherService.short }}</span>
+                    <span class="option__blurb">{{ otherService.blurb }}</span>
+                  </span>
+                  <span class="option__check" aria-hidden="true"><app-icon name="check" [size]="16" [stroke]="2.4" /></span>
+                </label>
+              </fieldset>
+
+              @if (serviceId() === otherId) {
+                <div class="mk-field other-field">
+                  <label class="mk-field__label" for="other-details">
+                    What would you like to focus on? <span class="mk-field__optional">(optional)</span>
+                  </label>
+                  <input
+                    id="other-details"
+                    type="text"
+                    class="mk-input"
+                    maxlength="140"
+                    [value]="otherDetails()"
+                    (input)="onText('other', $event)"
+                    placeholder="A few words is plenty"
+                  />
+                </div>
+              }
+
+              @if (serviceMissing()) {
+                <p class="mk-field__error step-error" role="alert">
+                  <app-icon name="alert" [size]="16" /> Choose one of the options to continue.
+                </p>
+              }
+
+              <div class="step-actions">
+                <button type="button" class="mk-btn mk-btn--primary" (click)="continueFromService()">
+                  Continue
+                  <app-icon name="arrow-right" class="mk-btn__arrow" [size]="18" />
+                </button>
+              </div>
+            </section>
+          }
+
+          @case (2) {
+            <!-- 2 · WHEN -->
+            <section aria-labelledby="step-heading">
+              <h2 id="step-heading" class="step-title" tabindex="-1" data-step-heading>Pick a time that suits you.</h2>
+              <p class="step-hint">
+                For <strong>{{ service()?.short }}</strong>.
+                <button type="button" class="inline-link" (click)="goTo(1)">Change</button>
+              </p>
+
+              <!-- Where -->
+              @if (byPhone()) {
+                <p class="mk-notice">
+                  <app-icon name="phone" [size]="18" />
+                  <span>A discovery call happens on the phone. We will ring the number you give in the next step.</span>
+                </p>
+              } @else {
+                <fieldset class="segmented">
+                  <legend class="group-label">How would you like to meet?</legend>
+                  <div class="segmented__options">
+                    <label class="segmented__option" [class.is-selected]="mode() === 'telehealth'">
+                      <input type="radio" name="mode" class="option__input" value="telehealth" [checked]="mode() === 'telehealth'" (change)="chooseMode('telehealth')" />
+                      <app-icon name="video" [size]="20" />
+                      <span>
+                        <strong>Online video</strong>
+                        <small>From wherever you are</small>
+                      </span>
+                    </label>
+                    <label class="segmented__option" [class.is-selected]="mode() === 'clinic'">
+                      <input type="radio" name="mode" class="option__input" value="clinic" [checked]="mode() === 'clinic'" (change)="chooseMode('clinic')" />
+                      <app-icon name="map-pin" [size]="20" />
+                      <span>
+                        <strong>In person</strong>
+                        <small>Viman Nagar, Pune</small>
+                      </span>
+                    </label>
+                  </div>
+                  @if (modeMissing()) {
+                    <p class="mk-field__error segmented__error" role="alert">
+                      <app-icon name="alert" [size]="16" /> Choose online or in person to continue.
+                    </p>
+                  }
+                </fieldset>
+              }
+
+              <!-- Availability status -->
+              <p class="availability" aria-live="polite">
+                @switch (availability()) {
+                  @case ('loading') {
+                    <span class="availability__spinner" aria-hidden="true"></span>
+                    Checking our calendar…
+                  }
+                  @case ('live') {
+                    <span class="availability__dot" aria-hidden="true"></span>
+                    Live from our calendar. All times are Indian Standard Time (IST).
+                  }
+                }
+              </p>
+
+              @if (availability() === 'unavailable') {
+                <p class="mk-notice mk-notice--warn">
+                  <app-icon name="alert" [size]="18" />
+                  <span>
+                    We could not load our calendar just now, so some of these times may already be taken. You can still
+                    request one. We will confirm it or suggest another.
+                    <button type="button" class="inline-link" (click)="refreshAvailability()">Check again</button>
+                  </span>
+                </p>
+              }
+
+              @if (slotWasTaken()) {
+                <p class="mk-notice mk-notice--warn" role="status">
+                  <app-icon name="info" [size]="18" />
+                  <span>The time you had picked is no longer available. Please choose another.</span>
+                </p>
+              }
+
+              @if (noTimesAtAll() && availability() !== 'loading') {
+                <p class="mk-notice">
+                  <app-icon name="info" [size]="18" />
+                  <span>
+                    Every time in the next two weeks is taken.
+                    <a [href]="mailtoUrl()" class="mk-link">Email the practice</a> and we will find a time with you.
+                  </span>
+                </p>
+              }
+
+              <!-- Day -->
+              <fieldset class="days">
+                <legend class="group-label">Day</legend>
+                <div class="days__grid" [class.is-loading]="availability() === 'loading'">
+                  @for (view of dayViews(); track view.day.date) {
+                    <label
+                      class="day"
+                      [class.is-selected]="selectedDate() === view.day.date"
+                      [class.is-full]="view.open === 0"
+                    >
+                      <input
+                        type="radio"
+                        name="day"
+                        class="option__input"
+                        [value]="view.day.date"
+                        [checked]="selectedDate() === view.day.date"
+                        [disabled]="view.open === 0"
+                        (change)="chooseDate(view.day.date)"
+                      />
+                      <span class="day__weekday">{{ view.day.isToday ? 'Today' : view.day.weekday }}</span>
+                      <span class="day__number">{{ view.day.dayOfMonth }}</span>
+                      <span class="day__month">{{ view.day.month }}</span>
+                      <span class="day__state">
+                        @if (view.open === 0) {
+                          Full
+                        } @else {
+                          <span class="sr-only">{{ view.open }} {{ view.open === 1 ? 'time' : 'times' }} open</span>
+                        }
+                      </span>
+                    </label>
+                  }
+                </div>
+              </fieldset>
+
+              <!-- Time -->
+              <fieldset class="times">
+                <legend class="group-label">
+                  Time on {{ selectedDay()?.label }}
+                  <span class="group-label__note">IST</span>
+                </legend>
+
+                @if (showsLocalTimes()) {
+                  <p class="times__zone">
+                    <app-icon name="globe" [size]="16" />
+                    Sessions run on Indian time. The smaller line under each time is your own clock.
+                  </p>
+                }
+
+                @if (!dayHasOpenTime()) {
+                  <p class="times__empty">No times left on this day. Please pick another day above.</p>
+                }
+
+                <!-- Only times still to come are listed: a group whose times have all gone by is left out -->
+                @for (group of [{ name: 'Afternoon', slots: afternoon() }, { name: 'Evening', slots: evening() }]; track group.name) {
+                  @if (group.slots.length) {
+                    <div class="times__group">
+                      <p class="times__period">{{ group.name }}</p>
+                      <div class="times__grid">
+                        @for (view of group.slots; track view.slot) {
+                          <label
+                            class="time"
+                            [class.is-selected]="selectedSlot() === view.slot"
+                            [class.is-unavailable]="view.status !== 'open'"
+                          >
+                            <input
+                              type="radio"
+                              name="time"
+                              class="option__input"
+                              [value]="view.slot"
+                              [checked]="selectedSlot() === view.slot"
+                              [disabled]="view.status !== 'open'"
+                              (change)="chooseSlot(view.slot)"
+                            />
+                            <span class="time__label">{{ view.label }}</span>
+                            @if (view.reason) {
+                              <span class="time__note">{{ view.reason }}</span>
+                            } @else if (view.local) {
+                              <span class="time__note">{{ view.local }}</span>
+                            }
+                          </label>
+                        }
+                      </div>
+                    </div>
+                  }
+                }
+              </fieldset>
+
+              @if (slotMissing()) {
+                <p class="mk-field__error step-error" role="alert">
+                  <app-icon name="alert" [size]="16" /> Choose a time to continue.
+                </p>
+              }
+
+              <div class="step-actions">
+                <button type="button" class="mk-btn mk-btn--secondary" (click)="goTo(1)">
+                  <app-icon name="arrow-left" [size]="18" />
+                  Back
+                </button>
+                <button type="button" class="mk-btn mk-btn--primary" (click)="continueFromTime()">
+                  @if (selectedSlot()) {
+                    Continue with {{ whenText() }}
+                  } @else {
+                    Continue
+                  }
+                  <app-icon name="arrow-right" class="mk-btn__arrow" [size]="18" />
+                </button>
+              </div>
+            </section>
+          }
+
+          @case (3) {
+            <!-- 3 · YOUR DETAILS -->
+            <section aria-labelledby="step-heading">
+              <h2 id="step-heading" class="step-title" tabindex="-1" data-step-heading>Where should we reach you?</h2>
+              <p class="step-hint">Just enough to confirm your time. Nothing clinical is asked here.</p>
+
+              <!-- Review (small screens; wide screens show the same in the side panel) -->
+              <dl class="review">
+                <div>
+                  <dt>What</dt>
+                  <dd>{{ service()?.short }} <button type="button" class="inline-link" (click)="goTo(1)">Change</button></dd>
+                </div>
+                <div>
+                  <dt>When</dt>
+                  <dd>{{ whenText() }} <button type="button" class="inline-link" (click)="goTo(2)">Change</button></dd>
+                </div>
+                <div>
+                  <dt>How</dt>
+                  <dd>{{ modeText() }}</dd>
+                </div>
+              </dl>
+
+              <form class="details" novalidate (submit)="$event.preventDefault(); submit()">
+                <div class="mk-field">
+                  <label class="mk-field__label" for="client-name">Full name</label>
+                  <input
+                    id="client-name"
+                    type="text"
+                    class="mk-input"
+                    autocomplete="name"
+                    autocapitalize="words"
+                    maxlength="80"
+                    [value]="name()"
+                    (input)="onText('name', $event)"
+                    (blur)="onNameBlur()"
+                    [attr.aria-invalid]="showNameError() ? 'true' : null"
+                    [attr.aria-describedby]="showNameError() ? 'client-name-error' : null"
+                    required
+                  />
+                  @if (showNameError()) {
+                    <p id="client-name-error" class="mk-field__error">
+                      <app-icon name="alert" [size]="16" /> Please enter your name.
+                    </p>
+                  }
+                </div>
+
+                <div class="mk-field">
+                  <label class="mk-field__label" for="client-phone">WhatsApp or mobile number</label>
+                  <div class="phone" [class.is-invalid]="showPhoneError()">
+                    <span class="phone__prefix" aria-hidden="true">+91</span>
+                    <input
+                      id="client-phone"
+                      type="tel"
+                      class="phone__input"
+                      inputmode="tel"
+                      autocomplete="tel-national"
+                      maxlength="17"
+                      placeholder="10-digit number"
+                      [value]="phoneRaw()"
+                      (input)="onText('phone', $event)"
+                      (blur)="phoneTouched.set(true)"
+                      [attr.aria-invalid]="showPhoneError() ? 'true' : null"
+                      aria-describedby="client-phone-hint"
+                      required
+                    />
+                  </div>
+                  @if (showPhoneError()) {
+                    <p class="mk-field__error">
+                      <app-icon name="alert" [size]="16" /> Enter a 10-digit Indian mobile number, for example 98765 43210.
+                    </p>
+                  }
+                  <p id="client-phone-hint" class="mk-field__hint">We confirm your session on WhatsApp at this number.</p>
+                </div>
+
+                <div class="mk-field">
+                  <label class="mk-field__label" for="client-email">
+                    Email <span class="mk-field__optional">(optional)</span>
+                  </label>
+                  <input
+                    id="client-email"
+                    type="email"
+                    class="mk-input"
+                    inputmode="email"
+                    autocomplete="email"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    maxlength="120"
+                    placeholder="name@example.com"
+                    [value]="email()"
+                    (input)="onText('email', $event)"
+                    (blur)="emailTouched.set(true)"
+                    [attr.aria-invalid]="showEmailError() ? 'true' : null"
+                    aria-describedby="client-email-hint"
+                  />
+                  @if (showEmailError()) {
+                    <p class="mk-field__error">
+                      <app-icon name="alert" [size]="16" /> That does not look like an email address. Check it, or leave this blank.
+                    </p>
+                  }
+                  <p id="client-email-hint" class="mk-field__hint">Add it to receive a copy of this request and your calendar invite.</p>
+                </div>
+
+                <details class="abroad">
+                  <summary>
+                    <app-icon name="globe" [size]="18" />
+                    <span>Booking from outside India?</span>
+                    <app-icon name="chevron-down" [size]="18" class="abroad__caret" />
+                  </summary>
+                  <p>
+                    Online sessions are open to clients abroad, but this form can only take Indian mobile numbers for
+                    now.
+                    <a [href]="mailtoUrl()" class="mk-link">Email this request instead</a>: your choices above are
+                    already filled in.
+                  </p>
+                </details>
+
+                <p class="details__consent">
+                  <app-icon name="lock" [size]="16" />
+                  <span>
+                    By sending this you agree to be contacted about your request. Your details go to the MindKatha team
+                    and are used only to arrange your session.
+                    <a routerLink="/privacy" class="mk-link">Privacy policy</a>
+                  </span>
+                </p>
+
+                <div class="step-actions">
+                  <button type="button" class="mk-btn mk-btn--secondary" (click)="goTo(2)" [disabled]="outcome() === 'sending'">
+                    <app-icon name="arrow-left" [size]="18" />
+                    Back
+                  </button>
+                  <button type="submit" class="mk-btn mk-btn--primary" [attr.aria-disabled]="outcome() === 'sending' ? 'true' : null">
+                    @if (outcome() === 'sending') {
+                      <span class="availability__spinner availability__spinner--light" aria-hidden="true"></span>
+                      Sending…
+                    } @else {
+                      Send request
+                      <app-icon name="send" [size]="18" />
+                    }
+                  </button>
+                </div>
+              </form>
+            </section>
+          }
+        }
+      </div>
+
+      <!-- Side panel: a running summary (wide screens) -->
+      <aside class="summary" aria-label="Your request so far">
+        <h2 class="summary__title">Your request</h2>
+        <dl class="summary__list">
+          <div>
+            <dt>What</dt>
+            <dd>{{ service()?.short }}</dd>
+          </div>
+          <div>
+            <dt>How</dt>
+            <dd>{{ modeText() }}</dd>
+          </div>
+          <div>
+            <dt>When</dt>
+            <dd>{{ whenText() }}</dd>
+          </div>
+        </dl>
+
+        <div class="summary__next">
+          <p class="summary__next-title">What happens next</p>
+          <ol>
+            <li>You send this request.</li>
+            <li>We review it and confirm the time.</li>
+            <li>You hear back on WhatsApp, with a calendar invite by email if you gave one.</li>
+          </ol>
+        </div>
+
+        <p class="summary__help">
+          Prefer to write?
+          <a [href]="'mailto:' + practice.email" class="mk-link">{{ practice.email }}</a>
+        </p>
+      </aside>
+    </div>
+  }
+</div>

@@ -1,0 +1,92 @@
+# MindKatha
+
+The website for MindKatha, the clinical psychology practice of Leona Lahkar in Viman Nagar, Pune.
+Angular 17 (standalone components), SCSS, a little Tailwind for resets.
+
+## Run it
+
+```bash
+npm start          # dev server on http://localhost:4200
+npm run test:ci    # single headless run of all unit tests (Karma + Jasmine)
+npm run build      # production build for mindkatha.in + static route shells (scripts/prerender-routes.mjs)
+```
+
+The site is 100% static and needs no backend process running locally.
+
+## Where things live
+
+| What | Where |
+| --- | --- |
+| Address, hours, email, helplines, FAQs, Google Maps links | `src/app/core/data/practice.ts` |
+| Every service (names, descriptions, lengths) | `src/app/core/data/services.ts` |
+| Colours, type, buttons, form fields | `src/styles.scss` (CSS custom properties at the top) |
+| Booking rules (slots, notice period, phone checks, capitalising names) | `src/app/core/booking/booking-logic.ts` |
+| Talking to the scheduling webhook | `src/app/core/booking/booking-api.service.ts` |
+| Pages | `src/app/pages/*` |
+| Photographs | `src/assets/photos/` |
+| Security & cache headers (Cloudflare Pages / Netlify) | `src/_headers` |
+
+Change a fact once in `core/data` and every page that shows it follows.
+
+## Photographs
+
+The clinic pictures in `src/assets/photos/` are real photographs, resized from the owner's originals.
+`leona.webp` is Leona's portrait, carried over from the previous site, and `leona-avatar.webp` is a square
+crop of it.
+
+**Leona's portrait.** It appears on the About page, beside the author line at the foot of content pages, and
+in the search markup in `src/index.html`. To change it, replace `src/assets/photos/leona.webp`
+(portrait, 4:5, 800 x 1000) and re-crop `leona-avatar.webp` (square, 192 px). Setting `portraitUrl = null` in
+`src/app/pages/about-page/about-page.component.ts` shows her consultation room instead.
+
+**WhatsApp.** Put the practice number in `whatsappNumber` in `core/data/practice.ts` and a
+"Message the practice" link appears on the contact page.
+
+**Google Maps.** `mapsUrl` opens the practice's own listing and `directionsUrl` gives directions to it. Both
+carry the listing's place ID (`MAPS_PLACE_ID` in `core/data/practice.ts`), so they land on the listing
+itself, not on a search for the address. The same ID is repeated by hand in the search markup in
+`src/index.html` (`hasMap`) and in `scripts/prerender-routes.mjs`.
+
+## How booking works
+
+1. The visitor picks a service, a time and leaves their name and number (`/book`).
+2. The form sends the request to a Google Apps Script web app (`google-calendar-webhook.gs`, deployed from
+   Leona's Google account). Nothing is booked yet.
+3. The practice inbox gets an email with Confirm / Decline buttons. Confirming creates the calendar event and invites the client.
+4. WhatsApp is not automatic. That email, and the page shown after Confirm or Decline, carry tap-to-send WhatsApp
+   links with the message already written: someone has to open one and press send. A client who left no email
+   address hears back only this way.
+
+Free and busy times come from Leona's Google Calendar through the same script. All times are IST.
+
+A time is listed only while it can still be requested. One that has gone by, or that starts in under an hour
+(`MIN_LEAD_MINUTES`), is not shown, and once nothing is left for today the list of days starts tomorrow. A
+time that is still to come but already in the calendar is shown as booked.
+
+The form only reports "sent" when the script confirms it. If the reply never arrives it says so and offers
+a retry and a ready-written email instead.
+
+`google-calendar-webhook.gs` in this repository is a copy of what should be deployed: editing it here changes
+nothing until it is pasted into the Apps Script editor and redeployed.
+
+**One label is kept on purpose.** The site calls the place a clinic, but for an in-person session the form
+still tells the script `In-Person Studio (Viman Nagar, Pune)`. The script deployed today looks for the word
+"studio" in that label to decide whether a confirmation carries the clinic's address. The copy of the script
+here accepts either word and writes "Clinic" in every email; once that copy is deployed the label can be
+changed (`WEBHOOK_MODE_IN_PERSON` in `booking-page.component.ts`), but it does not need to be.
+
+### Testing the form without emailing the practice
+
+The unit tests replace the network entirely. When trying the form by hand against the real webhook, remember that
+**every submitted request emails the practice**. Use a clearly labelled test name.
+
+## Deploying live (`mindkatha.in`)
+
+- **Host:** Cloudflare Pages (or Netlify), connected to this repository's `main` branch.
+- **Build command:** `npm run build`
+- **Build output directory:** `dist/mindkatha-app-ng/browser`
+- **Node version:** `20` (18.13+ required)
+
+`scripts/prerender-routes.mjs` writes static `index.html` files for every route (`/services`, `/about`,
+`/contact`, `/book`, `/legal`, `/privacy`, `/terms`, `/consent`) plus a `404.html` fallback, and
+`src/_headers` applies security and caching headers automatically on Cloudflare Pages and Netlify.

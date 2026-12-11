@@ -1,0 +1,50 @@
+<div class="picker__chips" role="group" aria-label="What brings you here today?">
+  @for (concern of concerns; track concern.id) {
+    <button
+      type="button"
+      class="picker__chip"
+      [attr.aria-pressed]="selected()?.id === concern.id"
+      (click)="select(concern)"
+    >
+      {{ concern.label }}
+    </button>
+  }
+</div>
+
+<div class="picker__result" aria-live="polite">
+  @if (recommended(); as service) {
+    <div class="picker__panel">
+      <div class="picker__body">
+        <p class="mk-label mk-label--plain">A good place to start</p>
+        <h3 class="picker__title">{{ service.short }}</h3>
+        <p class="picker__text">{{ service.description || service.blurb }}</p>
+        <div class="picker__meta">
+          <span class="mk-chip mk-chip--blue"><app-icon name="clock" [size]="14" /> {{ service.duration }}</span>
+          @if (service.byPhone) {
+            <span class="mk-chip"><app-icon name="phone" [size]="14" /> By phone</span>
+          } @else {
+            <span class="mk-chip"><app-icon name="map-pin" [size]="14" /> In person or online</span>
+          }
+        </div>
+      </div>
+
+      <div class="picker__actions">
+        <a routerLink="/book" [queryParams]="{ service: service.id }" class="mk-btn mk-btn--primary">
+          {{ service.byPhone ? 'Book the free call' : 'Book this' }}
+          <app-icon name="arrow-right" class="mk-btn__arrow" [size]="18" />
+        </a>
+        @if (service.description) {
+          <a routerLink="/services" [fragment]="service.id" class="mk-textlink">
+            Read more
+            <app-icon name="arrow-right" [size]="18" />
+          </a>
+        } @else {
+          <a routerLink="/services" class="mk-textlink">
+            See all services
+            <app-icon name="arrow-right" [size]="18" />
+          </a>
+        }
+      </div>
+    </div>
+  }
+</div>

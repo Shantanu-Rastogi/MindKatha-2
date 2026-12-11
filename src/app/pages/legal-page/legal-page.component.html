@@ -1,0 +1,150 @@
+<section class="mk-container mk-page-head">
+  <p class="mk-label">Ethics &amp; legal</p>
+  <h1 class="mk-page-head__title">Legal, privacy &amp; <em>informed consent.</em></h1>
+  <p class="mk-page-head__lede">
+    Ethical standards, client confidentiality, and operational policies governing psychological services at MindKatha.
+  </p>
+
+  <!-- Each document has its own address, so it can be linked to and bookmarked -->
+  <nav class="legal-tabs" aria-label="Legal documents">
+    @for (tab of tabs; track tab.id) {
+      <a
+        [routerLink]="tab.path"
+        class="legal-tabs__link"
+        [class.is-active]="activeTab === tab.id"
+        [attr.aria-current]="activeTab === tab.id ? 'page' : null"
+      >
+        {{ tab.label }}
+      </a>
+    }
+  </nav>
+</section>
+
+<section class="mk-container legal-body">
+  @switch (activeTab) {
+    @case ('privacy') {
+      <article class="mk-prose">
+        <h2>Privacy Policy</h2>
+        <p class="legal-body__meta">
+          Last Updated: August 2026 · Compliant with Digital Personal Data Protection Act (DPDP Act 2023)
+        </p>
+
+        <h3>1. Commitment to Data Privacy</h3>
+        <p>
+          At MindKatha, client confidentiality and personal data security are fundamental ethical principles. We collect
+          and process health-related and personal data solely to provide professional psychological counseling and
+          psychotherapy services.
+        </p>
+
+        <h3>2. Information We Collect</h3>
+        <ul>
+          <li>
+            <strong>Contact Information:</strong> Full name, email address, phone number, and location for appointment
+            scheduling.
+          </li>
+          <li>
+            <strong>Clinical Intake Notes:</strong> Background details voluntarily provided during consultation
+            inquiries and intake forms.
+          </li>
+          <li>
+            <strong>Session Records:</strong> De-identified clinical notes stored securely and separately from
+            personally identifiable details.
+          </li>
+        </ul>
+
+        <h3>3. Data Security &amp; Telehealth</h3>
+        <p>
+          All digital intake forms, communication channels, and video telehealth platforms utilize encrypted
+          transmission (AES-256 / TLS). We do not record video therapy sessions. No personal or clinical data is ever
+          sold, rented, or shared with third-party advertisers or data brokers.
+        </p>
+
+        <h3>4. Your Rights</h3>
+        <p>
+          Under applicable data protection laws, you retain the right to access your registered contact data, request
+          corrections, or withdraw consent for non-clinical data processing at any time by contacting our practice at
+          <a [href]="'mailto:' + practice.email">{{ practice.email }}</a>.
+        </p>
+      </article>
+    }
+
+    @case ('consent') {
+      <article class="mk-prose">
+        <h2>Clinical Informed Consent</h2>
+        <p class="legal-body__meta">Ethical Framework for Psychological Therapy</p>
+
+        <h3>1. Nature of Psychotherapy</h3>
+        <p>
+          Psychotherapy is a collaborative process between client and therapist. While therapy often results in
+          significant symptom relief, improved relationships, and greater emotional clarity, it also involves discussing
+          difficult life experiences and uncomfortable emotions. Outcomes depend on mutual commitment and collaborative
+          effort.
+        </p>
+
+        <h3>2. Scope of Outpatient Care</h3>
+        <p>
+          MindKatha provides outpatient psychotherapy by RCI-registered practitioners. We do not provide medical
+          prescriptions or emergency crisis intervention. Clients requiring pharmacological management or emergency
+          psychiatric stabilization are referred to certified psychiatric facilities.
+        </p>
+
+        <h3>3. Limits of Confidentiality</h3>
+        <p>
+          Information shared in therapy is strictly confidential. In accordance with clinical ethics and Indian law,
+          confidentiality may only be broken under the following critical circumstances:
+        </p>
+        <ul>
+          <li>Clear and imminent danger of harm to self (suicidality) or others.</li>
+          <li>Suspected abuse, neglect, or harm involving a minor, elderly individual, or dependent adult.</li>
+          <li>Direct court subpoena or legal mandate requiring disclosure.</li>
+        </ul>
+
+        <h3>4. Telehealth Requirements</h3>
+        <p>
+          For online sessions, clients agree to attend from a quiet, private space with a stable internet connection to
+          safeguard their own confidentiality and emotional focus.
+        </p>
+      </article>
+    }
+
+    @case ('terms') {
+      <article class="mk-prose">
+        <h2>Terms of Service &amp; Practice Policies</h2>
+        <p class="legal-body__meta">Operational Logistics &amp; Appointment Scheduling</p>
+
+        <h3>1. Appointment Scheduling &amp; Punctuality</h3>
+        <p>
+          Standard psychotherapy sessions are 60 minutes in length (75 minutes for couples therapy). Sessions commence
+          and conclude at the scheduled time to respect subsequent appointments.
+        </p>
+
+        <h3>2. Cancellation &amp; Rescheduling Policy</h3>
+        <p>
+          We request a minimum of <strong>24 to 48 hours notice</strong> for cancelling or rescheduling an appointment.
+          Because dedicated clinical time is reserved for you, cancellations made with less than 24 hours notice or
+          unattended sessions may be subject to the full session fee.
+        </p>
+
+        <h3>3. Payment &amp; Reimbursement</h3>
+        <p>
+          Fees are payable at the time of booking or at the conclusion of each session via approved payment methods
+          (UPI, NetBanking, Cards). We operate as a direct self-pay practice and provide itemized clinical superbills on
+          request for clients submitting claims to private insurers.
+        </p>
+
+        <h3>4. Emergency Crisis Protocol</h3>
+        <p class="mk-notice mk-notice--warn legal-body__crisis">
+          <app-icon name="alert" [size]="18" />
+          <span>
+            MindKatha is not a 24/7 crisis center. If you or someone you know is in immediate life-threatening danger,
+            please contact national emergency helplines immediately (<strong>Tele-MANAS: <a href="tel:14416">14416</a></strong>,
+            <strong>Vandrevala Foundation: <a href="tel:+919999666555">+91 9999 666 555</a></strong>, or
+            <strong>AASRA: <a href="tel:+919820466726">+91 98204 66726</a></strong>).
+          </span>
+        </p>
+      </article>
+    }
+  }
+
+  <app-author-bio class="legal-body__author" />
+</section>

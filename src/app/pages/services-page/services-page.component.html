@@ -1,0 +1,180 @@
+<section class="mk-container mk-page-head">
+  <p class="mk-label">Services</p>
+  <h1 class="mk-page-head__title">Therapy, assessments and <em>specialised care.</em></h1>
+  <p class="mk-page-head__lede">
+    From personalized psychotherapy and occupational burnout restoration to adult ADHD evaluations, couples mediation,
+    and specialized demographic care. Grounded in clinical rigor and empathy.
+  </p>
+  <p class="unsure">
+    Not sure which one fits?
+    <a routerLink="/book" [queryParams]="{ service: discoveryId }" class="mk-link">Book a complimentary discovery call</a>
+    and talk it through with us first.
+  </p>
+</section>
+
+<!-- The catalogue: one line per service. A service's write-up opens in place, one at a time. -->
+<section class="mk-container catalogue" aria-labelledby="catalogue-title">
+  <h2 id="catalogue-title" class="sr-only">All services</h2>
+
+  <div class="filter">
+    <div class="filter__buttons" role="group" aria-label="Show one group of services">
+      <button type="button" class="filter__button" [attr.aria-pressed]="filter() === 'all'" (click)="show('all')">
+        All
+      </button>
+      @for (group of groups; track group.id) {
+        <button
+          type="button"
+          class="filter__button"
+          [attr.aria-label]="group.label"
+          [attr.aria-pressed]="filter() === group.id"
+          (click)="show(group.id)"
+        >
+          <span class="filter__long">{{ group.label }}</span>
+          <span class="filter__short">{{ group.tab }}</span>
+        </button>
+      }
+    </div>
+    <p class="filter__count" aria-live="polite">
+      @if (filter() === 'all') {
+        {{ total }} services
+      } @else {
+        {{ shownCount() }} of {{ total }} services
+      }
+    </p>
+  </div>
+
+  @for (group of visibleGroups(); track group.id) {
+    <section class="group" [attr.aria-labelledby]="'group-title-' + group.id">
+      <header class="group__head">
+        <h3 class="group__title" [id]="'group-title-' + group.id">{{ group.label }}</h3>
+        <p class="group__intro">{{ group.intro }}</p>
+      </header>
+
+      <ul class="group__list">
+        @for (service of group.services; track service.id) {
+          <li class="svc" [class.is-open]="openId() === service.id" [id]="service.id">
+            <h4 class="svc__heading">
+              <button
+                #row
+                type="button"
+                class="svc__toggle"
+                [id]="'svc-toggle-' + service.id"
+                [attr.aria-expanded]="openId() === service.id"
+                [attr.aria-controls]="'svc-panel-' + service.id"
+                (click)="toggle(service.id, row)"
+              >
+                <span class="svc__name">{{ service.short }}</span>
+                <span class="svc__leader" aria-hidden="true"></span>
+                <span class="svc__duration">{{ service.duration }}</span>
+                <span class="svc__sign" aria-hidden="true"><app-icon name="plus" [size]="16" /></span>
+                <span class="svc__blurb">{{ service.blurb }}</span>
+              </button>
+            </h4>
+
+            <div
+              class="svc__panel"
+              role="region"
+              [id]="'svc-panel-' + service.id"
+              [attr.aria-labelledby]="'svc-toggle-' + service.id"
+              [hidden]="openId() !== service.id"
+            >
+              <div class="svc__detail">
+                <div class="svc__about">
+                  <p class="svc__formal">{{ service.title }}</p>
+                  @if (service.modality) {
+                    <p class="svc__modality">{{ service.modality }}</p>
+                  }
+                  <p class="svc__text">{{ service.description }}</p>
+                  <p class="svc__text">{{ service.approach }}</p>
+
+                  @if (hasStages(service)) {
+                    <div class="svc__stages">
+                      <p class="svc__subhead">Gold-standard testing protocol</p>
+                      <p class="svc__stages-intro">
+                        How our standardized adult ADHD evaluations, MCMI-IV personality testing, and cognitive
+                        batteries are conducted from initial interview to official RCI psychologist certification.
+                      </p>
+                      <ol>
+                        @for (phase of assessmentPhases; track phase.title) {
+                          <li>
+                            <strong>{{ phase.title }}.</strong>
+                            {{ phase.text }}
+                          </li>
+                        }
+                      </ol>
+                    </div>
+                  }
+                </div>
+
+                <div class="svc__side">
+                  <p class="svc__subhead">What is included</p>
+                  <ul class="mk-ticks svc__includes">
+                    @for (item of service.includes; track item) {
+                      <li><app-icon name="check" [size]="18" /> <span>{{ item }}</span></li>
+                    }
+                  </ul>
+
+                  <p class="svc__facts">
+                    <span class="mk-chip mk-chip--blue"><app-icon name="clock" [size]="14" /> {{ service.duration }}</span>
+                    <span class="mk-chip"><app-icon name="map-pin" [size]="14" /> {{ service.delivery }}</span>
+                  </p>
+
+                  <a
+                    routerLink="/book"
+                    [queryParams]="{ service: service.id }"
+                    class="mk-btn mk-btn--primary svc__book"
+                    [attr.aria-label]="'Book: ' + service.title"
+                  >
+                    Book this
+                    <app-icon name="arrow-right" class="mk-btn__arrow" [size]="18" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</section>
+
+<!-- Before a first session -->
+<section class="mk-section mk-section--tight mk-section--sand" aria-labelledby="prepare-title">
+  <div class="mk-container">
+    <div appReveal>
+      <p class="mk-label">What to expect</p>
+      <h2 id="prepare-title" class="mk-h2">Preparing for your <em>initial consultation.</em></h2>
+      <p class="mk-lede">
+        We strive to ensure your first encounter with therapy is completely transparent, stress-free, and grounded in
+        psychological safety.
+      </p>
+    </div>
+
+    <ol class="prepare">
+      @for (item of preparing; track item.title; let i = $index) {
+        <li appReveal [revealDelay]="i * 100">
+          <span class="prepare__number">0{{ i + 1 }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </li>
+      }
+    </ol>
+
+    <div class="prepare__foot" appReveal>
+      <p>Have questions about a specific psychometric battery or couples intake?</p>
+      <div>
+        <a routerLink="/book" class="mk-btn mk-btn--primary">
+          Book a session
+          <app-icon name="arrow-right" class="mk-btn__arrow" [size]="18" />
+        </a>
+        <a routerLink="/contact" class="mk-btn mk-btn--secondary">Contact &amp; FAQs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mk-section mk-section--tight">
+  <div class="mk-container">
+    <app-author-bio />
+  </div>
+</section>

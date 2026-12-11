@@ -1,0 +1,105 @@
+<section class="mk-container about-hero" itemscope itemtype="https://schema.org/Person">
+  <div class="about-hero__copy">
+    <p class="mk-label">About</p>
+    <h1 class="about-hero__title">
+      <span itemprop="name">{{ practice.clinician.name }}</span>, <em itemprop="jobTitle">clinical psychologist.</em>
+    </h1>
+    <p class="about-hero__lede" itemprop="description">
+      In my clinical practice across Pune and online telehealth, I work with adults, couples, and neurodivergent clients
+      navigating occupational burnout, anxiety, adult ADHD, relational patterns, and life transitions.
+    </p>
+
+    <dl class="about-hero__facts">
+      @for (fact of facts; track fact.label) {
+        <div>
+          <dt><app-icon [name]="fact.icon" [size]="18" /> {{ fact.label }}</dt>
+          <dd>{{ fact.value }}</dd>
+        </div>
+      }
+    </dl>
+
+    <div class="about-hero__actions">
+      <a routerLink="/book" class="mk-btn mk-btn--primary">
+        Book a session
+        <app-icon name="arrow-right" class="mk-btn__arrow" [size]="18" />
+      </a>
+      <a routerLink="/book" [queryParams]="{ service: discoveryId }" class="mk-btn mk-btn--secondary">
+        <app-icon name="phone" [size]="18" />
+        Free discovery call
+      </a>
+    </div>
+  </div>
+
+  <figure class="about-hero__figure">
+    <div class="mk-photo mk-photo--arch about-hero__photo">
+      @if (portraitUrl) {
+        <img
+          [src]="portraitUrl"
+          width="800"
+          height="1000"
+          [alt]="practice.clinician.name + ', clinical psychologist at MindKatha'"
+          fetchpriority="high"
+          decoding="async"
+        />
+      } @else {
+        <img
+          src="assets/photos/consultation-room-640.webp"
+          srcset="assets/photos/consultation-room-640.webp 640w, assets/photos/consultation-room-1100.webp 1100w"
+          sizes="(max-width: 960px) 86vw, 420px"
+          width="640"
+          height="720"
+          alt="The consultation room at MindKatha: an armchair and a low round table, with a desk beside a curtained window."
+          fetchpriority="high"
+          decoding="async"
+        />
+      }
+    </div>
+    <figcaption class="about-hero__caption">
+      @if (portraitUrl) {
+        {{ practice.clinician.name }}
+      } @else {
+        The consultation room at MindKatha, Viman Nagar
+      }
+    </figcaption>
+  </figure>
+</section>
+
+<section class="mk-section mk-section--tight" aria-label="In Leona's words">
+  <div class="mk-container mk-container--narrow" appReveal>
+    <app-thread shape="knot" fit="xMinYMid meet" class="about-quote__thread" />
+    <blockquote class="about-quote">
+      Therapy is not about fixing a broken version of you. It is a calm, structured clinical space to understand your
+      patterns and <em>write your next chapter with clarity.</em>
+    </blockquote>
+  </div>
+</section>
+
+<section class="mk-section mk-section--sand" aria-labelledby="approach-title">
+  <div class="mk-container">
+    <div appReveal>
+      <p class="mk-label">How we work together</p>
+      <h2 id="approach-title" class="mk-h2">What sessions <em>feel like.</em></h2>
+    </div>
+
+    <ul class="pillars">
+      @for (pillar of pillars; track pillar.title; let i = $index) {
+        <li appReveal [revealDelay]="i * 100">
+          <span class="pillars__icon"><app-icon [name]="pillar.icon" [size]="22" /></span>
+          <h3>{{ pillar.title }}</h3>
+          <p>{{ pillar.text }}</p>
+        </li>
+      }
+    </ul>
+
+    <div class="about-next" appReveal>
+      <a routerLink="/services" class="mk-textlink">
+        See what Leona offers
+        <app-icon name="arrow-right" [size]="18" />
+      </a>
+      <a routerLink="/contact" class="mk-textlink">
+        Visit the clinic
+        <app-icon name="arrow-right" [size]="18" />
+      </a>
+    </div>
+  </div>
+</section>

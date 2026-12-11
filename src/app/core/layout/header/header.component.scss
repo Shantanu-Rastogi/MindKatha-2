@@ -1,0 +1,209 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.site-header {
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+
+  &.is-scrolled,
+  &.is-open {
+    border-bottom-color: var(--line);
+  }
+
+  &.is-open {
+    background: var(--paper);
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--header-h);
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex: none;
+    border-radius: 8px;
+  }
+
+  &__mark {
+    width: auto;
+    height: 30px;
+  }
+
+  &__wordmark {
+    width: auto;
+    height: 27px;
+  }
+
+  &__nav {
+    display: none;
+    align-items: center;
+    gap: clamp(1.25rem, 0.5rem + 1.8vw, 2.5rem);
+  }
+
+  &__link {
+    position: relative;
+    padding: 0.5rem 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--ink-2);
+    transition: color 0.2s ease;
+
+    /* The active page is marked with the same short bar as the section labels */
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.1rem;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--blue-600);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease);
+    }
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    &.is-active {
+      color: var(--ink);
+      font-weight: 600;
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: none;
+  }
+
+  &__book-short {
+    display: none;
+  }
+
+  &__toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background: var(--sand-100);
+    }
+  }
+
+  &__sheet {
+    padding: 0.25rem 0 1.5rem;
+    border-top: 1px solid var(--line);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__sheet-link {
+    display: flex;
+    align-items: center;
+    min-height: 54px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--ink);
+
+    &.is-active {
+      color: var(--blue-600);
+      font-style: italic;
+    }
+  }
+
+  &__sheet-cta {
+    margin-top: 1.25rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .site-header {
+    &__nav {
+      display: flex;
+    }
+
+    &__toggle {
+      display: none;
+    }
+
+    &__sheet {
+      display: none;
+    }
+  }
+}
+
+/* Phones: tighten the bar so the logo, the booking button and the menu button always fit */
+@media (max-width: 430px) {
+  .site-header {
+    &__bar {
+      gap: 0.5rem;
+    }
+
+    &__brand {
+      gap: 0.45rem;
+    }
+
+    &__mark {
+      height: 26px;
+    }
+
+    &__wordmark {
+      height: 23px;
+    }
+
+    &__actions {
+      gap: 0.15rem;
+    }
+
+    &__book {
+      padding-inline: 0.9rem;
+    }
+
+    &__toggle {
+      width: 40px;
+      height: 44px;
+    }
+  }
+}
+
+/* The narrowest phones (and large text settings): the button says just "Book" */
+@media (max-width: 359px) {
+  .site-header__book-long {
+    display: none;
+  }
+
+  .site-header__book-short {
+    display: inline;
+  }
+}
