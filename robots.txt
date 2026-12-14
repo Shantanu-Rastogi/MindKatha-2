@@ -10,4 +10,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://mindkatha.in/sitemap.xml
+Sitemap: https://mindkatha.com/sitemap.xml
