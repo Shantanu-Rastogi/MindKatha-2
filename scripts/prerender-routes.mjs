@@ -15,7 +15,7 @@ const baseUrl = 'https://mindkatha.com';
 const routes = [
   {
     slug: 'services',
-    title: 'Therapy Services, Adult ADHD & Psychometric Testing | MindKatha Pune',
+    title: 'Therapy, Counselling & Adult ADHD Assessment in Pune | MindKatha',
     description:
       'Explore 12 clinical psychotherapy and diagnostic modalities at MindKatha Pune: CBT, ACT, somatic trauma care, Adult ADHD diagnostic batteries (DIVA-5 & WAIS-IV), couples therapy, and MCMI-IV psychometric testing.',
     breadcrumbName: 'Services & Specializations',
@@ -36,7 +36,7 @@ const routes = [
   },
   {
     slug: 'about',
-    title: 'Leona Lahkar — RCI Licensed Clinical Psychologist (#A78884) | MindKatha',
+    title: 'Leona Lahkar | RCI-Registered Clinical Psychologist in Pune',
     description:
       'Meet Leona Lahkar (M.A. Clinical Psychology, PDCP, RCI Reg. #A78884), founder of MindKatha in Viman Nagar, Pune. Offering evidence-based, neuro-affirming, and queer-affirmative psychotherapy in English, Hindi, and Assamese.',
     breadcrumbName: 'About Leona Lahkar',
@@ -48,7 +48,7 @@ const routes = [
   },
   {
     slug: 'contact',
-    title: 'Contact Viman Nagar Clinic & FAQs | MindKatha Pune',
+    title: 'Psychology Clinic in Viman Nagar, Pune | Contact MindKatha',
     description:
       'Visit the MindKatha clinical psychology clinic at Disha Eternia, Sakore Nagar, Viman Nagar, Pune 411014, or connect via encrypted telehealth. Read answers to common questions on fees, insurance superbills, and intake sessions.',
     breadcrumbName: 'Contact & FAQs',
@@ -60,7 +60,7 @@ const routes = [
   },
   {
     slug: 'book',
-    title: 'Book a Therapy Session or Free Discovery Call | MindKatha Pune',
+    title: 'Book a Therapy Session in Pune or Online | MindKatha',
     description:
       'Schedule a 50-minute clinical psychotherapy intake, Adult ADHD diagnostic evaluation, couples consultation, or complimentary discovery audio call with RCI-registered Clinical Psychologist Leona Lahkar.',
     breadcrumbName: 'Book a Session',

@@ -5,20 +5,20 @@ export const routes: Routes = [
   {
     path: '',
     component: HomePageComponent,
-    title: 'MindKatha (mindkatha.com) | Clinical Psychotherapy & Adult ADHD Diagnostics in Pune'
+    title: 'MindKatha | Psychologist & Therapist in Viman Nagar, Pune'
   },
   { path: 'home-demo', redirectTo: '', pathMatch: 'full' },
   {
     path: 'about',
     loadComponent: () =>
       import('./pages/about-page/about-page.component').then((m) => m.AboutPageComponent),
-    title: 'Leona Lahkar — RCI Licensed Clinical Psychologist (#A78884) | MindKatha'
+    title: 'Leona Lahkar | RCI-Registered Clinical Psychologist in Pune'
   },
   {
     path: 'services',
     loadComponent: () =>
       import('./pages/services-page/services-page.component').then((m) => m.ServicesPageComponent),
-    title: 'Therapy Services, Adult ADHD & Psychometric Testing | MindKatha Pune'
+    title: 'Therapy, Counselling & Adult ADHD Assessment in Pune | MindKatha'
   },
   { path: 'services-page', redirectTo: 'services', pathMatch: 'full' },
   { path: 'specializations', redirectTo: 'services', pathMatch: 'full' },
@@ -27,13 +27,13 @@ export const routes: Routes = [
     path: 'contact',
     loadComponent: () =>
       import('./pages/contact-page/contact-page.component').then((m) => m.ContactPageComponent),
-    title: 'Contact Viman Nagar Clinic & FAQs | MindKatha Pune'
+    title: 'Psychology Clinic in Viman Nagar, Pune | Contact MindKatha'
   },
   {
     path: 'book',
     loadComponent: () =>
       import('./pages/booking-page/booking-page.component').then((m) => m.BookingPageComponent),
-    title: 'Book a Therapy Session or Free Discovery Call | MindKatha Pune'
+    title: 'Book a Therapy Session in Pune or Online | MindKatha'
   },
   {
     path: 'legal',
