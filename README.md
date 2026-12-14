@@ -84,15 +84,22 @@ The unit tests replace the network entirely. When trying the form by hand agains
 
 The site is hosted on GitHub Pages, from the `gh-pages` branch of `Shantanu-Rastogi/MindKatha-2`.
 
-1. `npm run build` writes the whole site to `dist/mindkatha-app-ng/browser`: the app, a static `index.html`
-   for every route (`/services`, `/about`, `/contact`, `/book`, `/legal`, `/privacy`, `/terms`, `/consent`),
+1. `npm run build` writes the whole site to `dist/mindkatha-app-ng/browser`: the app, a static page for
+   every route (`/services`, `/about`, `/contact`, `/book`, `/legal`, `/privacy`, `/terms`, `/consent`),
    `404.html` for any other address, `CNAME` and `.nojekyll`. Node 18.13 or newer.
 2. Publish the contents of that folder as the root of the `gh-pages` branch.
+
+**Each route is written twice**, as `services.html` and as `services/index.html`. GitHub Pages answers
+`/services` directly from the first. From the folder alone it redirects to `/services/`, and the address in
+the canonical link and the sitemap would then be a redirect instead of the page. The folder copy keeps
+`/services/` working.
 
 **`src/CNAME` is the address the site is served on.** GitHub reads it from the published branch, so
 publishing without it takes the site off its address. The last step of the build
 (`scripts/check-site-address.mjs`) refuses to finish unless every page's canonical link, the link-preview
-tags, the sitemap, `robots.txt` and the app's own code all name the address in `CNAME`.
+tags, the sitemap, `robots.txt` and the app's own code all name the address in `CNAME`, and every address
+in the sitemap has its page. GitHub rewrites `CNAME`, without a final line break, whenever the address is
+saved in the repository's Pages settings; the copy here is kept the same so that publishing does not undo it.
 
 **DNS, at the registrar (GoDaddy).** Four `A` records for `@`, pointing to `185.199.108.153`,
 `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, and one `CNAME` record for `www` pointing to

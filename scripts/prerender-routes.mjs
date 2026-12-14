@@ -209,10 +209,14 @@ for (const route of routes) {
 
   html = html.replace(/<app-root>[\s\S]*?<\/app-root>/, prerenderedMain);
 
+  // Each page is written twice. GitHub Pages answers /services directly from services.html. From
+  // services/index.html alone it first redirects to /services/, so the address given in the canonical
+  // link and the sitemap would be a redirect, not the page. The folder copy keeps /services/ working.
+  fs.writeFileSync(path.join(distBrowserDir, `${route.slug}.html`), html, 'utf8');
   const routeDir = path.join(distBrowserDir, route.slug);
   fs.mkdirSync(routeDir, { recursive: true });
   fs.writeFileSync(path.join(routeDir, 'index.html'), html, 'utf8');
-  console.log(`Prerendered route: /${route.slug}/index.html`);
+  console.log(`Prerendered route: /${route.slug} (${route.slug}.html and ${route.slug}/index.html)`);
 }
 
 // Copy base index.html to 404.html for unknown deep-link fallback
