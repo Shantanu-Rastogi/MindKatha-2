@@ -5,7 +5,7 @@ export const routes: Routes = [
   {
     path: '',
     component: HomePageComponent,
-    title: 'MindKatha (mindkatha.in) | Clinical Psychotherapy & Adult ADHD Diagnostics in Pune'
+    title: 'MindKatha (mindkatha.com) | Clinical Psychotherapy & Adult ADHD Diagnostics in Pune'
   },
   { path: 'home-demo', redirectTo: '', pathMatch: 'full' },
   {

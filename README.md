@@ -8,7 +8,7 @@ Angular 17 (standalone components), SCSS, a little Tailwind for resets.
 ```bash
 npm start          # dev server on http://localhost:4200
 npm run test:ci    # single headless run of all unit tests (Karma + Jasmine)
-npm run build      # production build for mindkatha.in + static route shells (scripts/prerender-routes.mjs)
+npm run build      # the whole site for mindkatha.com, ready to publish, in dist/mindkatha-app-ng/browser
 ```
 
 The site is 100% static and needs no backend process running locally.
@@ -24,7 +24,7 @@ The site is 100% static and needs no backend process running locally.
 | Talking to the scheduling webhook | `src/app/core/booking/booking-api.service.ts` |
 | Pages | `src/app/pages/*` |
 | Photographs | `src/assets/photos/` |
-| Security & cache headers (Cloudflare Pages / Netlify) | `src/_headers` |
+| The address the site is served on | `src/CNAME` |
 
 Change a fact once in `core/data` and every page that shows it follows.
 
@@ -80,13 +80,27 @@ changed (`WEBHOOK_MODE_IN_PERSON` in `booking-page.component.ts`), but it does n
 The unit tests replace the network entirely. When trying the form by hand against the real webhook, remember that
 **every submitted request emails the practice**. Use a clearly labelled test name.
 
-## Deploying live (`mindkatha.in`)
+## Publishing (`mindkatha.com`)
 
-- **Host:** Cloudflare Pages (or Netlify), connected to this repository's `main` branch.
-- **Build command:** `npm run build`
-- **Build output directory:** `dist/mindkatha-app-ng/browser`
-- **Node version:** `20` (18.13+ required)
+The site is hosted on GitHub Pages, from the `gh-pages` branch of `Shantanu-Rastogi/MindKatha-2`.
 
-`scripts/prerender-routes.mjs` writes static `index.html` files for every route (`/services`, `/about`,
-`/contact`, `/book`, `/legal`, `/privacy`, `/terms`, `/consent`) plus a `404.html` fallback, and
-`src/_headers` applies security and caching headers automatically on Cloudflare Pages and Netlify.
+1. `npm run build` writes the whole site to `dist/mindkatha-app-ng/browser`: the app, a static `index.html`
+   for every route (`/services`, `/about`, `/contact`, `/book`, `/legal`, `/privacy`, `/terms`, `/consent`),
+   `404.html` for any other address, `CNAME` and `.nojekyll`. Node 18.13 or newer.
+2. Publish the contents of that folder as the root of the `gh-pages` branch.
+
+**`src/CNAME` is the address the site is served on.** GitHub reads it from the published branch, so
+publishing without it takes the site off its address. The last step of the build
+(`scripts/check-site-address.mjs`) refuses to finish unless every page's canonical link, the link-preview
+tags, the sitemap, `robots.txt` and the app's own code all name the address in `CNAME`.
+
+**DNS, at the registrar (GoDaddy).** Four `A` records for `@`, pointing to `185.199.108.153`,
+`185.199.109.153`, `185.199.110.153` and `185.199.111.153`, and one `CNAME` record for `www` pointing to
+`shantanu-rastogi.github.io`. GitHub sends `www.mindkatha.com` on to `mindkatha.com`.
+
+**To move the site to another address**, change it in `src/CNAME`, `src/index.html`, `src/sitemap.xml`,
+`src/robots.txt`, `scripts/prerender-routes.mjs`, `core/data/practice.ts`, `core/services/seo.service.ts`
+and `app.routes.ts`. The build check names any place that was missed.
+
+`src/_headers` holds security and caching headers in the form Cloudflare Pages and Netlify read. GitHub
+Pages ignores it and sends its own, so it has no effect while the site is hosted there.

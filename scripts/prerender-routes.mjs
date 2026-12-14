@@ -10,7 +10,7 @@ if (!fs.existsSync(baseIndexPath)) {
 }
 
 const baseHtml = fs.readFileSync(baseIndexPath, 'utf8');
-const baseUrl = 'https://mindkatha.in';
+const baseUrl = 'https://mindkatha.com';
 
 const routes = [
   {

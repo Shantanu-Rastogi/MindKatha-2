@@ -11,7 +11,7 @@ export interface RouteSeoMetadata {
 
 const ROUTE_SEO_MAP: Record<string, RouteSeoMetadata> = {
   '': {
-    title: 'MindKatha (mindkatha.in) | Clinical Psychotherapy & Adult ADHD Diagnostics in Pune',
+    title: 'MindKatha (mindkatha.com) | Clinical Psychotherapy & Adult ADHD Diagnostics in Pune',
     description:
       'MindKatha is an RCI-registered clinical psychology practice in Viman Nagar, Pune led by Leona Lahkar (#A78884). Individual psychotherapy, Adult ADHD evaluations (DIVA-5), burnout care, and psychometric assessments in-person and online.',
     canonicalPath: '/',
@@ -82,7 +82,7 @@ export class SeoService {
   private readonly doc = inject(DOCUMENT);
   private readonly meta = inject(Meta);
   private readonly titleService = inject(Title);
-  private readonly baseUrl = 'https://mindkatha.in';
+  private readonly baseUrl = 'https://mindkatha.com';
 
   updateForUrl(rawUrl: string): void {
     const cleanPath = rawUrl.split('?')[0].split('#')[0].replace(/^\/+|\/+$/g, '');

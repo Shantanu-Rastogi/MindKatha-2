@@ -4,8 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build && node scripts/prerender-routes.mjs",
-    "build:gh-pages": "ng build --base-href /MindKatha-2/ && node scripts/prerender-routes.mjs",
+    "build": "ng build && node scripts/prerender-routes.mjs && node scripts/check-site-address.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:ci": "ng test --watch=false --browsers=ChromeHeadless"

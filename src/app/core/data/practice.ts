@@ -17,7 +17,7 @@ const MAPS_PLACE_TEXT = encodeURIComponent(
 export const PRACTICE = {
   name: 'MindKatha',
   legalName: 'MindKatha Psychotherapy Practice',
-  url: 'https://mindkatha.in',
+  url: 'https://mindkatha.com',
 
   clinician: {
     name: 'Leona Lahkar',
